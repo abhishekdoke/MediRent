@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediRent | Supplier Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <img src="logo.png" alt="MediRent Logo">
+    <span>Supplier Dashboard – MediRent</span>
+    <span class="menu-icon" onclick="toggleMenu()">☰</span>
+  </header>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="supplier.html" class="active">Dashboard</a>
+    <a href="equipmentS.html">My Equipment</a>
+    <a href="add-equipment.html">Add Equipment</a>
+    <a href="requests.html">Requests</a>
+    <a href="login.html">Logout</a>
+  </nav>
+
+  <!-- Main Layout -->
+  <div class="layout">
+    <div class="main">
+      <h2>Welcome, Supplier</h2>
+      <p>Manage your listed medical equipment and handle rental requests here.</p>
+
+      <div class="table-container">
+        <h3>My Equipment List</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Equipment ID</th>
+              <th>Equipment Name</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>E101</td>
+              <td>Manual Wheelchair</td>
+              <td>Mobility</td>
+              <td>Available</td>
+              <td><button class="btn">Edit</button></td>
+            </tr>
+            <tr>
+              <td>E102</td>
+              <td>Oxygen Concentrator</td>
+              <td>Respiratory</td>
+              <td>Rented</td>
+              <td><button class="btn">View</button></td>
+            </tr>
+            <tr>
+              <td>E103</td>
+              <td>Adjustable Walker</td>
+              <td>Mobility</td>
+              <td>Available</td>
+              <td><button class="btn">Edit</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-container" style="margin-top: 30px;">
+        <h3>Recent Borrow Requests</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Request ID</th>
+              <th>Customer Name</th>
+              <th>Equipment</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>R201</td>
+              <td>Amit Verma</td>
+              <td>Hospital Bed</td>
+              <td>Oct 12, 2025</td>
+              <td>Pending</td>
+              <td><button class="btn">Approve</button></td>
+            </tr>
+            <tr>
+              <td>R202</td>
+              <td>Priya Nair</td>
+              <td>BP Monitor</td>
+              <td>Oct 13, 2025</td>
+              <td>Approved</td>
+              <td><button class="btn">View</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 MediRent | Supplier Panel</footer>
+
+  <script>
+    function toggleMenu() {
+      const navbar = document.getElementById("navbar");
+      navbar.style.display = navbar.style.display === "flex" ? "none" : "flex";
+    }
+  </script>
+</body>
+</html>

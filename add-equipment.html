@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediRent | Add Equipment</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="MediRent Logo">
+    <span>Add Equipment – Supplier</span>
+    <span class="menu-icon" onclick="toggleMenu()">☰</span>
+  </header>
+
+  <nav id="navbar">
+    <a href="supplier.html">Dashboard</a>
+    <a href="equipmentS.html">My Equipment</a>
+    <a href="add-equipment.html" class="active">Add Equipment</a>
+    <a href="requests.html">Requests</a>
+    <a href="login.html">Logout</a>
+  </nav>
+
+  <div class="layout">
+    <div class="main">
+      <h2>Add New Equipment</h2>
+      <p>Fill in the details below to list new medical equipment for rent.</p>
+
+      <form>
+        <label for="name">Equipment Name</label>
+        <input type="text" id="name" placeholder="e.g. Hospital Bed" required />
+
+        <label for="category">Category</label>
+        <select id="category">
+          <option>Mobility</option>
+          <option>Respiratory</option>
+          <option>Monitoring</option>
+          <option>Assistive Devices</option>
+          <option>Other</option>
+        </select>
+
+        <label for="condition">Condition</label>
+        <select id="condition">
+          <option>New</option>
+          <option>Excellent</option>
+          <option>Good</option>
+          <option>Used</option>
+        </select>
+
+        <label for="price">Rental Price (per day)</label>
+        <input type="number" id="price" placeholder="e.g. 100" required />
+
+        <label for="image">Upload Image</label>
+        <input type="file" id="image" accept="image/*" />
+
+        <label for="description">Description</label>
+        <textarea id="description" rows="4" placeholder="Brief details about the equipment..."></textarea>
+
+        <button type="submit">Add Equipment</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>© 2025 MediRent | Supplier Panel</footer>
+
+  <script>
+    function toggleMenu() {
+      const navbar = document.getElementById("navbar");
+      navbar.style.display = navbar.style.display === "flex" ? "none" : "flex";
+    }
+  </script>
+</body>
+</html>

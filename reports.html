@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediRent | Reports</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="MediRent Logo">
+    <span>Reports & Analytics – Admin Panel</span>
+    <span class="menu-icon" onclick="toggleMenu()">☰</span>
+  </header>
+
+  <nav id="navbar">
+    <a href="admin.html">Dashboard</a>
+    <a href="manage-users.html">Manage Users</a>
+    <a href="manage-equipment.html">Manage Equipment</a>
+    <a href="reports.html" class="active">Reports</a>
+    <a href="login.html">Logout</a>
+  </nav>
+
+  <div class="layout">
+    <div class="main">
+      <h2>System Reports</h2>
+      <p>View key statistics and performance data for MediRent operations.</p>
+
+      <div class="stats">
+        <div class="card">
+          <h3>Total Users</h3>
+          <p>245</p>
+        </div>
+        <div class="card">
+          <h3>Total Equipment</h3>
+          <p>138</p>
+        </div>
+        <div class="card">
+          <h3>Active Rentals</h3>
+          <p>47</p>
+        </div>
+        <div class="card">
+          <h3>Returned Items</h3>
+          <p>312</p>
+        </div>
+      </div>
+
+      <h3>Monthly Rental Summary</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Total Rentals</th>
+              <th>New Users</th>
+              <th>Revenue (₹)</th>
+              <th>Returned Items</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>July</td><td>85</td><td>22</td><td>₹45,000</td><td>80</td></tr>
+            <tr><td>August</td><td>95</td><td>30</td><td>₹53,000</td><td>90</td></tr>
+            <tr><td>September</td><td>110</td><td>40</td><td>₹64,000</td><td>108</td></tr>
+            <tr><td>October</td><td>72</td><td>18</td><td>₹37,000</td><td>70</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 MediRent | Admin Panel</footer>
+
+  <script>
+    function toggleMenu() {
+      const navbar = document.getElementById("navbar");
+      navbar.style.display = navbar.style.display === "flex" ? "none" : "flex";
+    }
+  </script>
+</body>
+</html>

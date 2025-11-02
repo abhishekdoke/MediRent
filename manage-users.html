@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediRent | Manage Users</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="MediRent Logo">
+    <span>Manage Users – Admin Panel</span>
+    <span class="menu-icon" onclick="toggleMenu()">☰</span>
+  </header>
+
+  <nav id="navbar">
+    <a href="admin.html">Dashboard</a>
+    <a href="manage-users.html" class="active">Manage Users</a>
+    <a href="manage-equipment.html">Manage Equipment</a>
+    <a href="reports.html">Reports</a>
+    <a href="login.html">Logout</a>
+  </nav>
+
+  <div class="layout">
+    <div class="main">
+      <h2>Registered Users</h2>
+      <p>View, edit, or remove users from the MediRent system.</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>User ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>U001</td>
+              <td>Rohit Mehta</td>
+              <td>rohitm@gmail.com</td>
+              <td>Customer</td>
+              <td>Active</td>
+              <td>
+                <button class="btn">Edit</button>
+                <button class="btn delete">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td>U002</td>
+              <td>Simran Kaur</td>
+              <td>simrankaur@gmail.com</td>
+              <td>Supplier</td>
+              <td>Active</td>
+              <td>
+                <button class="btn">Edit</button>
+                <button class="btn delete">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td>U003</td>
+              <td>Admin Team</td>
+              <td>admin@medirent.com</td>
+              <td>Admin</td>
+              <td>Active</td>
+              <td>
+                <button class="btn">Edit</button>
+                <button class="btn delete">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 MediRent | Admin Panel</footer>
+
+  <script>
+    function toggleMenu() {
+      const navbar = document.getElementById("navbar");
+      navbar.style.display = navbar.style.display === "flex" ? "none" : "flex";
+    }
+  </script>
+</body>
+</html>

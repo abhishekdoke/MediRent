@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediRent | Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="MediRent Logo">
+    <span>MediRent – Login</span>
+  </header>
+
+  <div class="layout">
+    <form id="loginForm">
+      <h2>Login to MediRent</h2>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" placeholder="Enter your password" required>
+
+      <button type="submit">Login</button>
+
+      <div class="form-links">
+        <a href="register.html">New user? Register</a>
+        <a href="forgot-password.html">Forgot password?</a>
+      </div>
+    </form>
+  </div>
+
+  <footer>© 2025 MediRent | All Rights Reserved</footer>
+
+  <script>
+    // Predefined user credentials
+    const users = {
+      "abhishek@gmail.com": { role: "Admin", password: "Abhishek@2410", redirect: "admin.html" },
+      "trisha@gmail.com": { role: "Supplier", password: "Abhishek@2410", redirect: "supplier.html" },
+      "dnyaneshwari@gmail.com": { role: "Customer", password: "Abhishek@2410", redirect: "index.html" }
+    };
+
+    document.getElementById("loginForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (users[email]) {
+        if (password === users[email].password) {
+          alert(`✅ Welcome ${users[email].role}!`);
+          window.location.href = users[email].redirect;
+        } else {
+          alert("❌ Incorrect password. Please try again.");
+        }
+      } else {
+        alert("⚠️ Email not recognized. Please register or check your credentials.");
+      }
+    });
+  </script>
+</body>
+</html>

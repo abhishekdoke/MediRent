@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediRent | Manage Equipment</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="MediRent Logo">
+    <span>Manage Equipment – Admin Panel</span>
+    <span class="menu-icon" onclick="toggleMenu()">☰</span>
+  </header>
+
+  <nav id="navbar">
+    <a href="admin.html">Dashboard</a>
+    <a href="manage-users.html">Manage Users</a>
+    <a href="manage-equipment.html" class="active">Manage Equipment</a>
+    <a href="reports.html">Reports</a>
+    <a href="login.html">Logout</a>
+  </nav>
+
+  <div class="layout">
+    <div class="main">
+      <h2>Equipment Management</h2>
+      <p>Monitor all equipment listed by suppliers across the platform.</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Equipment ID</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Supplier</th>
+              <th>Status</th>
+              <th>Condition</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>E101</td>
+              <td>Manual Wheelchair</td>
+              <td>Mobility</td>
+              <td>Simran Kaur</td>
+              <td>Available</td>
+              <td>Good</td>
+              <td>
+                <button class="btn">Edit</button>
+                <button class="btn delete">Remove</button>
+              </td>
+            </tr>
+            <tr>
+              <td>E104</td>
+              <td>BP Monitor</td>
+              <td>Monitoring</td>
+              <td>Rohit Mehta</td>
+              <td>Rented</td>
+              <td>Excellent</td>
+              <td>
+                <button class="btn">View</button>
+                <button class="btn delete">Remove</button>
+              </td>
+            </tr>
+            <tr>
+              <td>E107</td>
+              <td>Hospital Bed</td>
+              <td>Assistive Device</td>
+              <td>Sunil Sharma</td>
+              <td>Available</td>
+              <td>New</td>
+              <td>
+                <button class="btn">Edit</button>
+                <button class="btn delete">Remove</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 MediRent | Admin Panel</footer>
+
+  <script>
+    function toggleMenu() {
+      const navbar = document.getElementById("navbar");
+      navbar.style.display = navbar.style.display === "flex" ? "none" : "flex";
+    }
+  </script>
+</body>
+</html>

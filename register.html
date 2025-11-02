@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediRent | Register</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="MediRent Logo">
+    <span>MediRent – Register</span>
+  </header>
+
+  <div class="layout">
+    <form id="registerForm">
+      <h2>Create an Account</h2>
+
+      <label for="fullname">Full Name:</label>
+      <input type="text" id="fullname" placeholder="Enter your full name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" placeholder="Create a password" required>
+
+      <label for="role">Role:</label>
+      <select id="role" required>
+        <option value="">Select your role</option>
+        <option value="customer">Customer</option>
+        <option value="supplier">Supplier</option>
+      </select>
+
+      <button type="submit">Register</button>
+
+      <div class="form-links">
+        <a href="login.html">Already have an account? Login</a>
+      </div>
+    </form>
+  </div>
+
+  <footer>© 2025 MediRent | All Rights Reserved</footer>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("fullname").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const role = document.getElementById("role").value;
+
+      if (name && email && role) {
+        alert(`✅ Registration successful!\nWelcome ${name} (${role})`);
+        window.location.href = "login.html";
+      } else {
+        alert("Please fill out all fields correctly.");
+      }
+    });
+  </script>
+</body>
+</html>

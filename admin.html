@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediRent | Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <img src="logo.png" alt="MediRent Logo">
+    <span>Admin Dashboard – MediRent</span>
+    <span class="menu-icon" onclick="toggleMenu()">☰</span>
+  </header>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="admin.html" class="active">Dashboard</a>
+    <a href="manage-users.html">Manage Users</a>
+    <a href="manage-equipment.html">Manage Equipment</a>
+    <a href="reports.html">Reports</a>
+    <a href="login.html">Logout</a>
+  </nav>
+
+  <!-- Main Layout -->
+  <div class="layout">
+    <div class="main">
+      <h2>Welcome, Admin</h2>
+      <p>Here you can monitor equipment, users, and suppliers registered on the MediRent platform.</p>
+
+      <div class="table-container">
+        <h3>Recent Borrow Requests</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Request ID</th>
+              <th>User Name</th>
+              <th>Equipment</th>
+              <th>Supplier</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#101</td>
+              <td>Rahul Sharma</td>
+              <td>Travel Wheelchair</td>
+              <td>MedPlus Supplier</td>
+              <td>Pending</td>
+              <td><button class="btn">Approve</button></td>
+            </tr>
+            <tr>
+              <td>#102</td>
+              <td>Ananya Gupta</td>
+              <td>Oxygen Concentrator</td>
+              <td>CareMed Supplier</td>
+              <td>Approved</td>
+              <td><button class="btn">View</button></td>
+            </tr>
+            <tr>
+              <td>#103</td>
+              <td>Vikas Patel</td>
+              <td>Hospital Bed</td>
+              <td>LifeAid</td>
+              <td>Pending</td>
+              <td><button class="btn">Approve</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-container" style="margin-top: 30px;">
+        <h3>Registered Suppliers</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Supplier ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Equipment Count</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>S01</td>
+              <td>MedPlus Supplier</td>
+              <td>medplus@gmail.com</td>
+              <td>15</td>
+              <td>Active</td>
+            </tr>
+            <tr>
+              <td>S02</td>
+              <td>LifeAid Rentals</td>
+              <td>lifeaid@yahoo.com</td>
+              <td>12</td>
+              <td>Active</td>
+            </tr>
+            <tr>
+              <td>S03</td>
+              <td>CareMed Supplier</td>
+              <td>caremed@outlook.com</td>
+              <td>10</td>
+              <td>Inactive</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 MediRent | Admin Panel</footer>
+
+  <script>
+    function toggleMenu() {
+      const navbar = document.getElementById("navbar");
+      navbar.style.display = navbar.style.display === "flex" ? "none" : "flex";
+    }
+  </script>
+</body>
+</html>

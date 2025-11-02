@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediRent | Borrow Requests</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="MediRent Logo">
+    <span>Borrow Requests – Supplier</span>
+    <span class="menu-icon" onclick="toggleMenu()">☰</span>
+  </header>
+
+  <nav id="navbar">
+    <a href="supplier.html">Dashboard</a>
+    <a href="equipmentS.html">My Equipment</a>
+    <a href="add-equipment.html">Add Equipment</a>
+    <a href="requests.html" class="active">Requests</a>
+    <a href="login.html">Logout</a>
+  </nav>
+
+  <div class="layout">
+    <div class="main">
+      <h2>Borrow Requests</h2>
+      <p>Review all current borrow requests from customers and update their status.</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Request ID</th>
+              <th>Customer Name</th>
+              <th>Equipment</th>
+              <th>Request Date</th>
+              <th>Return Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>R201</td>
+              <td>Rohit Mehta</td>
+              <td>Oxygen Concentrator</td>
+              <td>Oct 12, 2025</td>
+              <td>Oct 20, 2025</td>
+              <td>Pending</td>
+              <td><button class="btn">Approve</button></td>
+            </tr>
+            <tr>
+              <td>R202</td>
+              <td>Simran Kaur</td>
+              <td>Manual Wheelchair</td>
+              <td>Oct 10, 2025</td>
+              <td>Oct 17, 2025</td>
+              <td>Approved</td>
+              <td><button class="btn">Mark Returned</button></td>
+            </tr>
+            <tr>
+              <td>R203</td>
+              <td>Arjun Patel</td>
+              <td>Hospital Bed</td>
+              <td>Oct 11, 2025</td>
+              <td>Oct 18, 2025</td>
+              <td>Returned</td>
+              <td><button class="btn">View</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 MediRent | Supplier Panel</footer>
+
+  <script>
+    function toggleMenu() {
+      const navbar = document.getElementById("navbar");
+      navbar.style.display = navbar.style.display === "flex" ? "none" : "flex";
+    }
+  </script>
+</body>
+</html>
