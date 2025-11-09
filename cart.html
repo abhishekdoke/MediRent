@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediRent Cart</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: #f4f9fc;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #0b6fa4;
+      color: white;
+      padding: 10px 20px;
+    }
+
+    .cart-container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+      justify-content: space-between;
+    }
+
+    .cart-item img {
+      width: 100px;
+      height: 100px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .cart-info {
+      flex-grow: 1;
+      padding-left: 10px;
+    }
+
+    .btn {
+      background-color: #0077b6;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #023e8a;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quantity-btn {
+      background-color: #0b6fa4;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .quantity-btn:hover {
+      background-color: #023e8a;
+    }
+
+    h2 {
+      text-align: center;
+      color: #0b6fa4;
+    }
+
+    #total {
+      font-weight: bold;
+      text-align: right;
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body onload="displayCart()">
+
+  <header> 
+    <h2>🛒 Your Cart</h2>
+    <a href="index.html" class="btn">← Back to Home</a>
+  </header>
+
+  <div class="cart-container">
+    <div id="cart-items"></div>
+    <p id="total"></p>
+    <button class="btn" onclick="confirmRental()">Confirm Rental</button>
+  </div>
+
+  <script>
+    // ✅ Add to Cart
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(item => item.name === name);
+
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ name, price, image, quantity: 1 });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} added to cart!`);
+    }
+
+    // ✅ Get Cart
+    function getCart() {
+      return JSON.parse(localStorage.getItem("cart")) || [];
+    }
+
+    // ✅ Save Cart
+    function saveCart(cart) {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    // ✅ Remove Item Completely
+    function removeFromCart(name) {
+      let cart = getCart();
+      cart = cart.filter(item => item.name !== name);
+      saveCart(cart);
+      displayCart();
+    }
+
+    // ✅ Increase Quantity
+    function increaseQuantity(name) {
+      let cart = getCart();
+      const item = cart.find(i => i.name === name);
+      if (item) {
+        item.quantity++;
+        saveCart(cart);
+        displayCart();
+      }
+    }
+
+    // ✅ Decrease Quantity
+    function decreaseQuantity(name) {
+      let cart = getCart();
+      const item = cart.find(i => i.name === name);
+      if (item && item.quantity > 1) {
+        item.quantity--;
+      } else {
+        // Ask before deleting
+        if (confirm(`Remove ${item.name} from cart?`)) {
+          cart = cart.filter(i => i.name !== name);
+        }
+      }
+      saveCart(cart);
+      displayCart();
+    }
+
+    // ✅ Display Cart Items
+    function displayCart() {
+      const cartContainer = document.getElementById("cart-items");
+      const cart = getCart();
+      cartContainer.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+        document.getElementById("total").textContent = "";
+        return;
+      }
+
+      let total = 0;
+      cart.forEach(item => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        cartContainer.innerHTML += `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="cart-info">
+              <h3>${item.name}</h3>
+              <p>₹${item.price} × ${item.quantity} = ₹${subtotal}</p>
+              <div class="quantity-controls">
+                <button class="quantity-btn" onclick="decreaseQuantity('${item.name}')">−</button>
+                <span>${item.quantity}</span>
+                <button class="quantity-btn" onclick="increaseQuantity('${item.name}')">+</button>
+                <button class="btn" onclick="removeFromCart('${item.name}')">🗑️ Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById("total").textContent = `Total: ₹${total}`;
+    }
+
+    // ✅ Confirm Rental
+    function confirmRental() {
+      const cart = getCart();
+      if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+      }
+      alert("Rental confirmed! Thank you for using MediRent.");
+      localStorage.removeItem("cart");
+      displayCart();
+    }
+  </script>
+</body>
+</html>

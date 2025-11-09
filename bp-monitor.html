@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BP Monitors | MediRent</title>
+
+  <style>
+    /* ---------- General Styles ---------- */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #e6f4f8, #f9fdff);
+      color: #333;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #0b6fa4;
+      color: white;
+      padding: 15px 25px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .btn {
+      background-color: white;
+      color: #0b6fa4;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #e8f4fa;
+    }
+
+    /* ---------- Items Section ---------- */
+    .items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 40px;
+    }
+
+    /* ---------- Cards ---------- */
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin: 10px 0 5px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #555;
+      margin: 0 0 10px;
+    }
+
+    /* ---------- Add to Cart Button ---------- */
+    .add-cart {
+      background-color: #0b6fa4;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .add-cart:hover {
+      background-color: #094e73;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #0b6fa4;
+      color: white;
+      margin-top: 30px;
+    }
+  </style>
+
+  <script>
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price, image });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(name + " added to cart!");
+    }
+  </script>
+</head>
+
+<body>
+  <header>
+    <h1>BP Monitors</h1>
+    <nav>
+      <a href="index.html" class="btn">← Back to Home</a>
+      <a href="cart.html" class="btn">🛒 View Cart</a>
+    </nav>
+  </header>
+
+  <section class="items">
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/71YBkGEVbKL._SL1500_.jpg" alt="Omron HEM-7120">
+      <h3>Omron HEM-7120</h3>
+      <p>₹150/day | Automatic BP Monitor | Digital display</p>
+      <button class="add-cart" onclick="addToCart('Omron HEM-7120', 150, 'https://m.media-amazon.com/images/I/71YBkGEVbKL._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/61eFZP2E0HL._SL1500_.jpg" alt="Dr Trust BP Monitor">
+      <h3>Dr Trust Smart BP Monitor</h3>
+      <p>₹180/day | Talking feature | WHO indicator</p>
+      <button class="add-cart" onclick="addToCart('Dr Trust Smart BP Monitor', 180, 'https://m.media-amazon.com/images/I/61eFZP2E0HL._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/71BzA2Q6rXL._SL1500_.jpg" alt="Beurer BM26">
+      <h3>Beurer BM26 Upper Arm Monitor</h3>
+      <p>₹160/day | Large display | Memory for 4 users</p>
+      <button class="add-cart" onclick="addToCart('Beurer BM26 Upper Arm Monitor', 160, 'https://m.media-amazon.com/images/I/71BzA2Q6rXL._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/61jS1fW5ieL._SL1500_.jpg" alt="Omron HEM-7156">
+      <h3>Omron HEM-7156</h3>
+      <p>₹200/day | IntelliSense tech | Accurate readings</p>
+      <button class="add-cart" onclick="addToCart('Omron HEM-7156', 200, 'https://m.media-amazon.com/images/I/61jS1fW5ieL._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/61a4UB0g9IL._SL1500_.jpg" alt="Dr Morepen BP-09">
+      <h3>Dr Morepen BP-09</h3>
+      <p>₹140/day | Compact design | Battery operated</p>
+      <button class="add-cart" onclick="addToCart('Dr Morepen BP-09', 140, 'https://m.media-amazon.com/images/I/61a4UB0g9IL._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 MediRent</p>
+  </footer>
+</body>
+</html>

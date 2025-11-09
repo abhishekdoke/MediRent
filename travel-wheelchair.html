@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Wheelchairs | MediRent</title>
+  <style>
+    /* ---------- General Styles ---------- */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #e6f4f8, #f9fdff);
+      color: #333;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #0b6fa4;
+      color: white;
+      padding: 15px 25px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .btn {
+      background-color: white;
+      color: #0b6fa4;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #e8f4fa;
+    }
+
+    /* ---------- Items Section ---------- */
+    .items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 40px;
+    }
+
+    /* ---------- Cards ---------- */
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin: 10px 0 5px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #555;
+      margin: 0 0 10px;
+    }
+
+    /* ---------- Add to Cart Button ---------- */
+    .add-cart {
+      background-color: #0b6fa4;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      font-weight: 600;
+    }
+
+    .add-cart:hover {
+      background-color: #094e73;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #0b6fa4;
+      color: white;
+      margin-top: 30px;
+    }
+  </style>
+
+  <script>
+    // --- Add to Cart Function ---
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price, image });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(name + " added to cart!");
+    }
+  </script>
+</head>
+
+<body>
+  <header>
+    <h1>Travel Wheelchairs</h1>
+    <nav>
+      <a href="index.html" class="btn">← Back to Home</a>
+      <a href="cart.html" class="btn">🛒 View Cart</a>
+    </nav>
+  </header>
+
+  <section class="items">
+    <div class="card">
+      <img src="https://www.google.com/imgres?q=Compact%20Travel%20Wheelchair&imgurl=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F713EndOkUdL._AC_UF1000%2C1000_QL80_.jpg&imgrefurl=https%3A%2F%2Fwww.amazon.in%2FPortable-Wheelchair-handbrake-Ultra-Light-Children%2Fdp%2FB09249D613&docid=_ZcKVFeKHnq_MM&tbnid=hFVFru083DLx9M&vet=12ahUKEwjayfug5dyQAxWlTWwGHYfTD5EQM3oECBYQAA..i&w=987&h=1000&hcb=2&ved=2ahUKEwjayfug5dyQAxWlTWwGHYfTD5EQM3oECBYQAA" alt="Compact Travel Wheelchair">
+      <h3>Compact Travel Wheelchair</h3>
+      <p>₹250/day | Ultra-light | Foldable frame</p>
+      <button class="add-cart" onclick="addToCart('Compact Travel Wheelchair', 250, 'https://m.media-amazon.com/images/I/71wv99AwZCL._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://www.google.com/imgres?q=Portable%20Transit%20Chair&imgurl=https%3A%2F%2Fimages-cdn.ubuy.co.in%2F66b708fb0df4b100f4720bd3-foldable-wheelchairs-for-adults.jpg&imgrefurl=https%3A%2F%2Fwww.ubuy.co.in%2Fproduct%2FJTUM5Y35W-tripaide-foldable-wheelchairs-for-adults-lightweight-transport-travel-wheelchairs-for-seniors-compact-portable-wheelchairs-support-220lbs%3Fsrsltid%3DAfmBOoofa5ZxzxofaOMhA0V8vGVqcN8zg-PmWgIZFs0snxLudLcifmge&docid=17gcqirJXW-9tM&tbnid=GcC7kuJjJ6xmnM&vet=12ahUKEwj4-bbV5dyQAxU7SWwGHSU5KNkQM3oECBsQAA..i&w=1485&h=1500&hcb=2&itg=1&ved=2ahUKEwj4-bbV5dyQAxU7SWwGHSU5KNkQM3oECBsQAA" alt="Portable Transit Chair">
+      <h3>Portable Transit Chair</h3>
+      <p>₹270/day | Lightweight | Easy to fold</p>
+      <button class="add-cart" onclick="addToCart('Portable Transit Chair', 270, 'https://m.media-amazon.com/images/I/61OukV7DZPL._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://www.google.com/imgres?q=Traveler%20Compact%20Wheelchair&imgurl=https%3A%2F%2Ftiimg.tistatic.com%2Ffp%2F1%2F006%2F417%2Ftraveler-power-wheelchair-500-w-959.jpg&imgrefurl=https%3A%2F%2Fwww.tradeindia.com%2Fproducts%2Ftraveler-power-wheelchair-500-w-6417959.html&docid=K8T8Zl6-goYKmM&tbnid=dXRNDUjrHMVtVM&vet=12ahUKEwjqwvLy5dyQAxV8cGwGHSMuJlkQM3oECB8QAA..i&w=500&h=500&hcb=2&itg=1&ved=2ahUKEwjqwvLy5dyQAxV8cGwGHSMuJlkQM3oECB8QAA" alt="Traveler Compact Wheelchair">
+      <h3>Traveler Compact Wheelchair</h3>
+      <p>₹260/day | Strong frame | Travel bag included</p>
+      <button class="add-cart" onclick="addToCart('Traveler Compact Wheelchair', 260, 'https://m.media-amazon.com/images/I/61n0zKyz2iL._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://www.google.com/imgres?q=Fold%20N%20Go%20Travel%20Wheelchair&imgurl=https%3A%2F%2Fwww.foldandgowheelchairs.com%2Fwp-content%2Fuploads%2F2019%2F05%2FFNGo_Turquoise_UNFOLD-1.jpg&imgrefurl=https%3A%2F%2Fwww.foldandgowheelchairs.com%2Fproduct%2Fmagnesium-electric-wheelchair-turquoise%2F%3Fsrsltid%3DAfmBOopyQIiiLlZO_sMUlwehBAPe4ElZyRuyWlebCBwSTrODCHrLQo1W&docid=63r__IkFii4WrM&tbnid=VL1IRo3p325PfM&vet=12ahUKEwjG-_WL5tyQAxWBSWwGHblGHJAQM3oECBsQAA..i&w=1200&h=1200&hcb=2&ved=2ahUKEwjG-_WL5tyQAxWBSWwGHblGHJAQM3oECBsQAA" alt="Fold N Go Travel Wheelchair">
+      <h3>Fold N Go Travel Wheelchair</h3>
+      <p>₹280/day | Compact | Airline-friendly</p>
+      <button class="add-cart" onclick="addToCart('Fold N Go Travel Wheelchair', 280, 'https://m.media-amazon.com/images/I/71Ds2IfrhrL._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://www.google.com/imgres?q=Premium%20Travel%20wheelchair%20Chair&imgurl=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F61Yzzsgt-iL._AC_UF1000%2C1000_QL80_.jpg&imgrefurl=https%3A%2F%2Fwww.amazon.in%2FKosmoCare-Lightweight-Transporter-Wheelchair-Handbrakes%2Fdp%2FB0D7SJXCDB&docid=XHXJz32tZkiPXM&tbnid=JcVCwb-JNFHt3M&vet=12ahUKEwiV1Zyq5tyQAxVVd2wGHfXkEHYQM3oECB4QAA..i&w=757&h=1000&hcb=2&ved=2ahUKEwiV1Zyq5tyQAxVVd2wGHfXkEHYQM3oECB4QAA" alt="Premium Travel Chair">
+      <h3>Premium Travel Chair</h3>
+      <p>₹300/day | Ultra-light | Safety brakes</p>
+      <button class="add-cart" onclick="addToCart('Premium Travel Chair', 300, 'https://m.media-amazon.com/images/I/71C0TiFfSoL._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+  </section>
+
+  <footer><p>© 2025 MediRent</p></footer>
+</body>
+</html>

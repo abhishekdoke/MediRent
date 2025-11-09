@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adjustable Walkers | MediRent</title>
+  <link rel="stylesheet" href="style.css">
+
+ <style>
+    /* ---------- General Styles ---------- */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #e6f4f8, #f9fdff);
+      color: #333;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #0b6fa4;
+      color: white;
+      padding: 15px 25px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .btn {
+      background-color: white;
+      color: #0b6fa4;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #e8f4fa;
+    }
+
+    /* ---------- Items Section ---------- */
+    .items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 40px;
+    }
+
+    /* ---------- Cards ---------- */
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin: 10px 0 5px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #555;
+      margin: 0 0 10px;
+    }
+
+    /* ---------- Add to Cart Button ---------- */
+    .add-cart {
+      background-color: #0b6fa4;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .add-cart:hover {
+      background-color: #094e73;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #0b6fa4;
+      color: white;
+      margin-top: 30px;
+    }
+  </style>
+
+  <script>
+    // --- Add to Cart Function ---
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price, image });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(name + " added to cart!");
+    }
+  </script>
+</head>
+
+<body>
+  <header>
+    <h1>Adjustable Walkers</h1>
+    <nav>
+      <a href="index.html" class="btn">← Back to Home</a>
+      <a href="cart.html" class="btn">🛒 View Cart</a>
+    </nav>
+  </header>
+
+  <section class="items">
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/61imS5H5v1L._SL1500_.jpg" alt="Basic Adjustable Walker">
+      <h3>Basic Adjustable Walker</h3>
+      <p>₹150/day | Lightweight | Aluminum frame</p>
+      <button class="add-cart" onclick="addToCart('Basic Adjustable Walker', 150, 'https://m.media-amazon.com/images/I/61imS5H5v1L._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/61+UquNMG0L._SL1500_.jpg" alt="Walker with Wheels">
+      <h3>Walker with Wheels</h3>
+      <p>₹180/day | Adjustable height | Foldable</p>
+      <button class="add-cart" onclick="addToCart('Walker with Wheels', 180, 'https://m.media-amazon.com/images/I/61+UquNMG0L._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/61HkNdkWZ4L._SL1500_.jpg" alt="Foldable Medical Walker">
+      <h3>Foldable Medical Walker</h3>
+      <p>₹170/day | Easy grip handles | Compact</p>
+      <button class="add-cart" onclick="addToCart('Foldable Medical Walker', 170, 'https://m.media-amazon.com/images/I/61HkNdkWZ4L._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/71lMT69ZozL._SL1500_.jpg" alt="Rehabilitation Walker">
+      <h3>Rehabilitation Walker</h3>
+      <p>₹200/day | Sturdy | 100kg capacity</p>
+      <button class="add-cart" onclick="addToCart('Rehabilitation Walker', 200, 'https://m.media-amazon.com/images/I/71lMT69ZozL._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/61tAhr7E5qL._SL1500_.jpg" alt="Walker with Seat">
+      <h3>Walker with Seat</h3>
+      <p>₹220/day | Dual function | Foldable seat</p>
+      <button class="add-cart" onclick="addToCart('Walker with Seat', 220, 'https://m.media-amazon.com/images/I/61tAhr7E5qL._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 MediRent</p>
+  </footer>
+</body>
+</html>

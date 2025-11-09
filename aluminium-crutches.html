@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aluminium Crutches | MediRent</title>
+
+  <style>
+    /* ---------- General Styles ---------- */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #e6f4f8, #f9fdff);
+      color: #333;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #0b6fa4;
+      color: white;
+      padding: 15px 25px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .btn {
+      background-color: white;
+      color: #0b6fa4;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #e8f4fa;
+    }
+
+    /* ---------- Items Section ---------- */
+    .items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 40px;
+    }
+
+    /* ---------- Cards ---------- */
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin: 10px 0 5px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #555;
+      margin: 0 0 10px;
+    }
+
+    /* ---------- Add to Cart Button ---------- */
+    .add-cart {
+      background-color: #0b6fa4;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .add-cart:hover {
+      background-color: #094e73;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #0b6fa4;
+      color: white;
+      margin-top: 30px;
+    }
+  </style>
+
+  <script>
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price, image });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(name + " added to cart!");
+    }
+  </script>
+</head>
+
+<body>
+  <header>
+    <h1>Aluminium Crutches</h1>
+    <nav>
+      <a href="index.html" class="btn">← Back to Home</a>
+      <a href="cart.html" class="btn">🛒 View Cart</a>
+    </nav>
+  </header>
+
+  <section class="items">
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/61DsEubHKyL._SL1500_.jpg" alt="Adjustable Elbow Crutches">
+      <h3>Adjustable Elbow Crutches</h3>
+      <p>₹120/day | Lightweight aluminum | Height adjustable</p>
+      <button class="add-cart" onclick="addToCart('Adjustable Elbow Crutches', 120, 'https://m.media-amazon.com/images/I/61DsEubHKyL._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/51yN7cOtd1L._SL1100_.jpg" alt="Underarm Crutches (Pair)">
+      <h3>Underarm Crutches (Pair)</h3>
+      <p>₹140/day | Soft grip | Rubber tips for stability</p>
+      <button class="add-cart" onclick="addToCart('Underarm Crutches (Pair)', 140, 'https://m.media-amazon.com/images/I/51yN7cOtd1L._SL1100_.jpg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/61THxW5KUiL._SL1500_.jpg" alt="Forearm Crutches">
+      <h3>Forearm Crutches</h3>
+      <p>₹160/day | Ergonomic handles | Durable build</p>
+      <button class="add-cart" onclick="addToCart('Forearm Crutches', 160, 'https://m.media-amazon.com/images/I/61THxW5KUiL._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/61QK2hG27dL._SL1500_.jpg" alt="Foldable Aluminium Crutches">
+      <h3>Foldable Aluminium Crutches</h3>
+      <p>₹150/day | Foldable | Anti-slip rubber base</p>
+      <button class="add-cart" onclick="addToCart('Foldable Aluminium Crutches', 150, 'https://m.media-amazon.com/images/I/61QK2hG27dL._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/61WDTSSz9rL._SL1500_.jpg" alt="Premium Lightweight Crutches">
+      <h3>Premium Lightweight Crutches</h3>
+      <p>₹180/day | Soft handles | Adjustable arm cuffs</p>
+      <button class="add-cart" onclick="addToCart('Premium Lightweight Crutches', 180, 'https://m.media-amazon.com/images/I/61WDTSSz9rL._SL1500_.jpg')">🛒 Add to Cart</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 MediRent</p>
+  </footer>
+</body>
+</html>
